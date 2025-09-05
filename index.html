@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <style>
+    body {
+      margin: 0;
+      overflow: hidden;
+      pointer-events: none; /* Чтобы дождь не мешал кликать по сайту */
+    }
+    .raindrop {
+      position: absolute;
+      width: 10px;
+      height: 15px;
+      background: url(https://imgur.com/a/kjpnufT) no-repeat;
+      background-size: contain;
+      animation: fall 1.5s linear;
+    }
+    @keyframes fall {
+      to { transform: translateY(100vh); }
+    }
+  </style>
+</head>
+<body>
+  <script>
+    // Генерируем капли каждые 100мс
+    setInterval(() => {
+      const drop = document.createElement('div');
+      drop.classList.add('raindrop');
+      drop.style.left = Math.random() * 100 + 'vw';
+      drop.style.animationDuration = 1 + Math.random() * 2 + 's';
+      document.body.appendChild(drop);
+      
+      // Удаляем каплю после анимации
+      setTimeout(() => drop.remove(), 2000);
+    }, 100);
+  </script>
+</body>
+</html>
